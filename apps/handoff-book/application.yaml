@@ -1,0 +1,19 @@
+{
+  "formatVersion": "stateport.application/v1",
+  "applicationId": "handoff-book",
+  "version": "1.0.0",
+  "displayName": "Project handoff",
+  "description": "Record the last checked revision, decisions and the next step for whoever takes over.",
+  "actionsPath": "actions.yaml",
+  "executorCommand": "scripts/task.py",
+  "evaluatorAction": "handoff-book.check/v1",
+  "stateLayout": {
+    "ownership": {
+      "state/": "instance"
+    },
+    "protectedPaths": [
+      "scripts/"
+    ]
+  },
+  "validationCommand": "python3 scripts/task.py --root . --action validate --inputs '{}'"
+}

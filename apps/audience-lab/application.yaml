@@ -1,0 +1,19 @@
+{
+  "formatVersion": "stateport.application/v1",
+  "applicationId": "audience-lab",
+  "version": "1.0.0",
+  "displayName": "Audience lab",
+  "description": "Query a synthetic customer database and save who qualifies for an audience on a given date.",
+  "actionsPath": "actions.yaml",
+  "executorCommand": "scripts/task.py",
+  "evaluatorAction": "audience-lab.check/v1",
+  "stateLayout": {
+    "ownership": {
+      "state/": "instance"
+    },
+    "protectedPaths": [
+      "scripts/"
+    ]
+  },
+  "validationCommand": "python3 scripts/task.py --root . --action validate --inputs '{}'"
+}

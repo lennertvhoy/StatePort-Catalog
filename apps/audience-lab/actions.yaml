@@ -1,0 +1,166 @@
+{
+  "formatVersion": "audience-lab.actions/v1",
+  "actions": [
+    {
+      "formatVersion": "audience-lab.action/v1",
+      "id": "audience-lab.check/v1",
+      "displayName": "Check audience state",
+      "purpose": "Inspect synthetic data coverage, table counts, saved segment snapshots, and drift without modifying any files.",
+      "mutationPolicy": "none",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "audience-lab.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "audience-lab.action/v1",
+      "id": "audience-lab.query/v1",
+      "displayName": "Query demo database",
+      "purpose": "Run a read-only SELECT or WITH SQL query against the in-memory synthetic customer tables.",
+      "mutationPolicy": "none",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "title": "SQL Query",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "sql"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "audience-lab.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "audience-lab.action/v1",
+      "id": "audience-lab.save-segment/v1",
+      "displayName": "Save segment snapshot",
+      "purpose": "Compute and store an eligible synthetic customer segment snapshot with aggregate exclusion reasons and history.",
+      "mutationPolicy": "propose_only",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "title": "Segment Name",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "asOf": {
+            "title": "As-Of Date",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "channel": {
+            "title": "Channel",
+            "type": "string",
+            "enum": [
+              "email",
+              "sms"
+            ],
+            "minLength": 1,
+            "maxLength": 8
+          },
+          "region": {
+            "title": "Region",
+            "type": "string",
+            "enum": [
+              "north",
+              "south",
+              "west",
+              "all"
+            ],
+            "minLength": 1,
+            "maxLength": 8
+          },
+          "minimumCents": {
+            "title": "Minimum Net Spend (Cents)",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12
+          }
+        },
+        "required": [
+          "name",
+          "asOf",
+          "channel",
+          "region",
+          "minimumCents"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "audience-lab.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    }
+  ]
+}

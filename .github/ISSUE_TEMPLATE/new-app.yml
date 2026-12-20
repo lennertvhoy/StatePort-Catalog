@@ -1,0 +1,67 @@
+name: Propose a new catalog app
+description: Suggest or prepare an open community contribution for this StatePort Catalog repository.
+title: "[new-app] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Open contributions to this catalog are welcome. This form applies only to this StatePort Catalog repository.
+
+        Automated checks and initial review inspect registry metadata and app descriptors as data only. Submitted apps are not executed automatically in CI or during review.
+
+  - type: input
+    id: app_id
+    attributes:
+      label: App ID
+      description: Unique lowercase ASCII kebab-case identifier (2-48 chars), matching `apps/<id>/`.
+      placeholder: invoice-checklist
+    validations:
+      required: true
+
+  - type: input
+    id: display_name
+    attributes:
+      label: Display name
+      description: Plain name shown in `catalog.json` (`name`) and `application.yaml` (`displayName`).
+      placeholder: Invoice checklist
+    validations:
+      required: true
+
+  - type: textarea
+    id: practical_job
+    attributes:
+      label: Practical job and expected outcome
+      description: What concrete recurring job does this app handle, who uses it, and what result does it produce?
+      placeholder: Helps small freelancers check invoice details locally and save an explicit checklist before sending.
+    validations:
+      required: true
+
+  - type: textarea
+    id: permissions
+    attributes:
+      label: Actions, limited permissions, and offline scope
+      description: List the planned actions (`mutationPolicy` must be `none` or `propose_only`; `networkPolicy` must be `disabled`) and confirm the shipped `state/data.json` starts empty.
+    validations:
+      required: true
+
+  - type: textarea
+    id: tests
+    attributes:
+      label: Tests included
+      description: Describe what `tests/test_task.py` verifies (including invalid input handling and keeping the shipped `state/data.json` unchanged).
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: declarations
+    attributes:
+      label: Data and licensing rights
+      options:
+        - label: No personal, employer, student, customer, or credential data is included in the app, examples, or tests (synthetic or empty data only).
+          required: true
+        - label: I hold the rights to contribute the code, templates, schemas, configuration, and synthetic fixtures under AGPL-3.0-or-later.
+          required: true
+        - label: I hold the rights to contribute the human-readable documentation under CC BY 4.0.
+          required: true
+        - label: I will include a standard-library test suite in `tests/test_task.py` and keep `state/data.json` empty on distribution.
+          required: true

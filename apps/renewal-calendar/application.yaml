@@ -1,0 +1,19 @@
+{
+  "formatVersion": "stateport.application/v1",
+  "applicationId": "renewal-calendar",
+  "version": "1.0.0",
+  "displayName": "Renewal calendar",
+  "description": "Keep notice deadlines and annual costs by currency without connecting a bank account.",
+  "actionsPath": "actions.yaml",
+  "executorCommand": "scripts/task.py",
+  "evaluatorAction": "renewal-calendar.check/v1",
+  "stateLayout": {
+    "ownership": {
+      "state/": "instance"
+    },
+    "protectedPaths": [
+      "scripts/"
+    ]
+  },
+  "validationCommand": "python3 scripts/task.py --root . --action validate --inputs '{}'"
+}

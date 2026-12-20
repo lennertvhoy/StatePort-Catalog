@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "source": "https://github.com/lennertvhoy/StatePort-Catalog",
+  "entries": [
+    {
+      "id": "audience-lab",
+      "name": "Audience lab",
+      "summary": "Query a local database of 24 invented customers, orders, refunds, events and contact preferences.",
+      "category": "Data",
+      "outcome": "A saved audience with reasons for exclusions and changes since the last selection.",
+      "version": "1.0.0"
+    },
+    {
+      "id": "handoff-book",
+      "name": "Project handoff",
+      "summary": "Keep the goal, the last version checked and the next step together.",
+      "category": "Projects",
+      "outcome": "A Markdown handoff with open decisions, explicit choices and what still needs testing.",
+      "version": "1.0.0"
+    },
+    {
+      "id": "recall-practice",
+      "name": "Recall practice",
+      "summary": "Turn a question and answer into a card and schedule your next review.",
+      "category": "Learning",
+      "outcome": "A practice queue ordered by due date, with an explicit record of your ratings.",
+      "version": "1.0.0"
+    },
+    {
+      "id": "renewal-calendar",
+      "name": "Renewal calendar",
+      "summary": "Track subscriptions, notice periods and the dates you need to act.",
+      "category": "Planning",
+      "outcome": "A list ordered by notice deadline and annual totals grouped by currency.",
+      "version": "1.0.0"
+    }
+  ]
+}

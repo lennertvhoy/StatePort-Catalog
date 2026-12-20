@@ -1,0 +1,213 @@
+{
+  "formatVersion": "recall-practice.actions/v1",
+  "actions": [
+    {
+      "formatVersion": "recall-practice.action/v1",
+      "id": "recall-practice.check/v1",
+      "displayName": "Check next due card",
+      "purpose": "Inspect the recall queue and display the next due card question without revealing its answer, along with due counts and a review hint.",
+      "mutationPolicy": "none",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "title": "Review date",
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "recall-practice.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "recall-practice.action/v1",
+      "id": "recall-practice.add-card/v1",
+      "displayName": "Add card",
+      "purpose": "Save a new question-and-answer card to the recall queue with a stable short ID.",
+      "mutationPolicy": "propose_only",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "title": "Question",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "answer": {
+            "title": "Answer",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "hint": {
+            "title": "Hint",
+            "type": "string",
+            "maxLength": 200
+          },
+          "date": {
+            "title": "Start date",
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        "required": [
+          "question",
+          "answer"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "recall-practice.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "recall-practice.action/v1",
+      "id": "recall-practice.reveal/v1",
+      "displayName": "Reveal answer",
+      "purpose": "Read and display the answer for a selected card by ID without changing queue state.",
+      "mutationPolicy": "none",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cardId": {
+            "title": "Card ID",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          }
+        },
+        "required": [
+          "cardId"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "recall-practice.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "recall-practice.action/v1",
+      "id": "recall-practice.grade/v1",
+      "displayName": "Grade card",
+      "purpose": "Record an explicit self-assessment rating for a due card and schedule its next review date.",
+      "mutationPolicy": "propose_only",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cardId": {
+            "title": "Card ID",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "rating": {
+            "title": "Rating",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5,
+            "enum": [
+              "again",
+              "hard",
+              "good",
+              "easy"
+            ]
+          },
+          "date": {
+            "title": "Review date",
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        "required": [
+          "cardId",
+          "rating"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "recall-practice.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    }
+  ]
+}

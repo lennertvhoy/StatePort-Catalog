@@ -1,0 +1,297 @@
+{
+  "formatVersion": "handoff-book.actions/v1",
+  "actions": [
+    {
+      "formatVersion": "handoff-book.action/v1",
+      "id": "handoff-book.check/v1",
+      "displayName": "Check handoff",
+      "purpose": "Read the current handoff status, open unknowns, and pending decisions without changing state.",
+      "mutationPolicy": "none",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "handoff-book.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "handoff-book.action/v1",
+      "id": "handoff-book.save-progress/v1",
+      "displayName": "Save progress snapshot",
+      "purpose": "Append a self-reported snapshot of project aim, last verified revision, checks run, unknowns, and next action.",
+      "mutationPolicy": "propose_only",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "projectName": {
+            "title": "Project name",
+            "type": "string",
+            "maxLength": 120
+          },
+          "projectAim": {
+            "title": "Project aim",
+            "type": "string",
+            "maxLength": 500
+          },
+          "lastVerifiedRevision": {
+            "title": "Last verified revision",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "checksRun": {
+            "title": "Checks run",
+            "type": "string",
+            "maxLength": 600
+          },
+          "checkOutcome": {
+            "title": "Check outcome",
+            "type": "string",
+            "maxLength": 16,
+            "enum": [
+              "not_run",
+              "passed",
+              "failed",
+              "mixed",
+              "unknown"
+            ]
+          },
+          "failingOrUnknown": {
+            "title": "Failing or unknown items",
+            "type": "string",
+            "maxLength": 600
+          },
+          "nextAction": {
+            "title": "Next action",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          }
+        },
+        "required": [
+          "lastVerifiedRevision",
+          "nextAction"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "handoff-book.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "handoff-book.action/v1",
+      "id": "handoff-book.open-decision/v1",
+      "displayName": "Log pending decision",
+      "purpose": "Append a pending decision that still requires an explicit human choice.",
+      "mutationPolicy": "propose_only",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "decisionKey": {
+            "title": "Decision key",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "question": {
+            "title": "Decision question",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "options": {
+            "title": "Options considered",
+            "type": "string",
+            "maxLength": 400
+          },
+          "impact": {
+            "title": "Blocking impact",
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "decisionKey",
+          "question"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "handoff-book.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "handoff-book.action/v1",
+      "id": "handoff-book.record-decision/v1",
+      "displayName": "Record human decision",
+      "purpose": "Append an explicit human choice and reason for a decision key while keeping prior entries.",
+      "mutationPolicy": "propose_only",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "decisionKey": {
+            "title": "Decision key",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "chosenOption": {
+            "title": "Chosen option",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "reason": {
+            "title": "Reason for choice",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          },
+          "decidedBy": {
+            "title": "Decided by",
+            "type": "string",
+            "maxLength": 80
+          },
+          "question": {
+            "title": "Decision question",
+            "type": "string",
+            "maxLength": 300
+          },
+          "options": {
+            "title": "Options considered",
+            "type": "string",
+            "maxLength": 400
+          },
+          "impact": {
+            "title": "Blocking impact",
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "decisionKey",
+          "chosenOption",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "handoff-book.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "handoff-book.action/v1",
+      "id": "handoff-book.brief/v1",
+      "displayName": "Render Markdown brief",
+      "purpose": "Return the current project handoff brief as Markdown inside a JSON object without writing files.",
+      "mutationPolicy": "none",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "handoff-book.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "formatVersion": "renewal-calendar.actions/v1",
+  "actions": [
+    {
+      "formatVersion": "renewal-calendar.action/v1",
+      "id": "renewal-calendar.check/v1",
+      "displayName": "Check renewals",
+      "purpose": "Report overdue renewals, upcoming cancellation notice deadlines, and annualized totals by currency without modifying state.",
+      "mutationPolicy": "none",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "asOf": {
+            "title": "Reference date (YYYY-MM-DD)",
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "renewal-calendar.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "renewal-calendar.action/v1",
+      "id": "renewal-calendar.add-renewal/v1",
+      "displayName": "Add renewal",
+      "purpose": "Add a recurring monthly or yearly subscription or renewal with exact decimal cost and optional notice days.",
+      "mutationPolicy": "propose_only",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "title": "Renewal name",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "cost": {
+            "title": "Cost (exact decimal)",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 24
+          },
+          "currency": {
+            "title": "Currency code (3 letters)",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3
+          },
+          "cadence": {
+            "title": "Billing cadence",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 7,
+            "enum": [
+              "monthly",
+              "yearly"
+            ]
+          },
+          "nextBillingDate": {
+            "title": "Next billing date (YYYY-MM-DD)",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "noticeDays": {
+            "title": "Cancellation notice days",
+            "type": "string",
+            "maxLength": 4
+          }
+        },
+        "required": [
+          "name",
+          "cost",
+          "currency",
+          "cadence",
+          "nextBillingDate"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "renewal-calendar.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "renewal-calendar.action/v1",
+      "id": "renewal-calendar.advance/v1",
+      "displayName": "Advance renewal",
+      "purpose": "Mark one active renewal as processed for its expected billing date and move to the next cycle while preserving month-end or leap-day anchors.",
+      "mutationPolicy": "propose_only",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "title": "Renewal name",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "expectedBillingDate": {
+            "title": "Expected billing date (YYYY-MM-DD)",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          }
+        },
+        "required": [
+          "name",
+          "expectedBillingDate"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "renewal-calendar.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "renewal-calendar.action/v1",
+      "id": "renewal-calendar.cancel/v1",
+      "displayName": "Cancel renewal",
+      "purpose": "Mark one active renewal as canceled and keep it as an inactive record.",
+      "mutationPolicy": "propose_only",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "title": "Renewal name",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "canceledOn": {
+            "title": "Cancellation date (YYYY-MM-DD)",
+            "type": "string",
+            "maxLength": 10
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "renewal-calendar.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    }
+  ]
+}

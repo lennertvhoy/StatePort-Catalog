@@ -1,0 +1,42 @@
+[
+  {
+    "id": "west-joined-from-feb-07",
+    "question": "Which customers in the west region joined on or after 2026-02-07 (inclusive)? Return a sorted distinct JSON list of customer_id strings.",
+    "skill": "Region and date filter"
+  },
+  {
+    "id": "support-or-cart-events-may",
+    "question": "Which customers recorded a support or cart event from 2026-05-01 through 2026-05-31 inclusive? Return a sorted distinct JSON list of customer_id strings.",
+    "skill": "Event type and date range"
+  },
+  {
+    "id": "paid-by-apr-no-refund",
+    "question": "Which customers have at least one paid order placed on or before 2026-04-30 (inclusive) and have no refund recorded on any of their orders on any date, regardless of order status? Return a sorted distinct JSON list of customer_id strings.",
+    "skill": "Join and refund exclusion"
+  },
+  {
+    "id": "net-spend-10000-by-may",
+    "question": "Counting only paid orders placed on or before 2026-05-31 (inclusive) and subtracting all refunds on those paid orders recorded on or before 2026-05-31 (inclusive), accounting for orders with multiple refunds, which customers have net spend of at least 10000 cents? Return a sorted distinct JSON list of customer_id strings.",
+    "skill": "Net spend with multiple refunds"
+  },
+  {
+    "id": "email-allowed-as-of-apr-15",
+    "question": "Using each customer's latest email consent record with changed_on on or before 2026-04-15 (inclusive), ordered by greatest changed_on and breaking ties by greatest integer event_id, which customers had allowed = 1? Return a sorted distinct JSON list of customer_id strings.",
+    "skill": "Point-in-time consent resolution"
+  },
+  {
+    "id": "explicit-consent-denied-jun-05",
+    "question": "As of 2026-06-05 inclusive, resolving each customer's latest consent record per channel (email and sms) by greatest changed_on and then greatest integer event_id, which customers have allowed = 0 on email or sms (explicitly denied or withdrawn, not merely missing a record)? Return a sorted distinct JSON list of customer_id strings.",
+    "skill": "Withdrawn consent vs missing"
+  },
+  {
+    "id": "no-sms-choice-by-apr-30",
+    "question": "As of 2026-04-30 inclusive, which customers have no sms consent record at all with changed_on on or before 2026-04-30 (excluding customers who have an earlier sms choice of either allowed = 0 or allowed = 1)? Return a sorted distinct JSON list of customer_id strings.",
+    "skill": "Missing prior consent choice"
+  },
+  {
+    "id": "north-south-vip-reachable-jun-30",
+    "question": "For a campaign on 2026-06-30 inclusive, which customers in the north or south region have net spend of at least 10000 cents across paid orders placed on or before 2026-06-30 (subtracting all refunds on those paid orders recorded on or before 2026-06-30, accounting for multiple refunds) and have latest allowed = 1 on both email and sms as of 2026-06-30 (by greatest changed_on, then greatest integer event_id per channel)? Return a sorted distinct JSON list of customer_id strings.",
+    "skill": "Full audience segmentation"
+  }
+]

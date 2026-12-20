@@ -1,0 +1,10 @@
+StatePort Catalog
+Copyright (C) 2026 Lennert Van Hoyweghen and contributors
+
+The code, templates, schemas, configuration and synthetic fixtures are licensed
+under the GNU Affero General Public License, version 3 or any later version.
+See LICENSE. Human-readable documentation is licensed under Creative Commons
+Attribution 4.0 International. See LICENSES/CC-BY-4.0.txt.
+
+The catalog distributes reusable examples. Personal working data, user
+credentials and other installed instances are outside this repository.

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lennertvhoy/StatePort-Catalog/schema/catalog.schema.json",
+  "title": "StatePort Catalog Registry",
+  "description": "Registry schema for catalog.json in this StatePort Catalog repository.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "source",
+    "entries"
+  ],
+  "properties": {
+    "version": {
+      "const": 1,
+      "description": "Catalog registry format version."
+    },
+    "source": {
+      "type": "string",
+      "minLength": 9,
+      "pattern": "^https://[^\\s/@]+(?:/[^\\s]*)?$",
+      "description": "HTTPS URL identifying the catalog repository."
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "summary",
+        "category",
+        "outcome",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 48,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "description": "Unique lowercase ASCII kebab-case app identifier matching apps/<id>/."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Human-readable name matching application.yaml displayName."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "description": "Short summary of what the app does."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Catalog category label."
+        },
+        "outcome": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "description": "Concrete output or result produced by using the app."
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)$",
+          "description": "Three-part semantic version matching application.yaml version."
+        }
+      }
+    }
+  }
+}

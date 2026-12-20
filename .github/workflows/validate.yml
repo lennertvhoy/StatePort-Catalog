@@ -1,0 +1,31 @@
+name: Validate catalog
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions: {}
+
+jobs:
+  validate:
+    name: Validate metadata (no app execution)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+
+      - name: Verify Python 3.11+
+        run: python3 -IB -c 'import sys; assert sys.version_info >= (3, 11), sys.version'
+
+      - name: Validate catalog registry and app descriptors
+        run: python3 -IB tools/validate.py
+
+      - name: Run validator unit tests
+        run: python3 -IB -m unittest discover -s tests -p 'test_validate.py' -v
