@@ -1,18 +1,17 @@
 # StatePort Catalog
 
-Run four small apps locally, inspect their source and suggest changes. The apps work without an account or a model. Use Python 3.11 or newer and Git on Linux for the terminal examples. To use the browser interface, get the [StatePort preview](https://lennertvhoy.github.io/StatePort-Site/download/) for Linux x86-64 or Windows 11 x64 with Windows Subsystem for Linux 2 (WSL2) and Ubuntu 24.04.
+Run four small apps locally, inspect their source and suggest changes. The apps work without an account or a model. Use Python 3.11 or newer and Git on Linux for the terminal examples. To use the browser interface, get [StatePort 0.1.0-alpha.28](https://lennertvhoy.github.io/StatePort-Site/download/) for Linux x86-64 or Windows 11 x64 with Windows Subsystem for Linux 2 (WSL2) and Ubuntu 24.04.
 
 ## Downloads
 
 - [Catalog releases](https://github.com/lennertvhoy/StatePort-Catalog/releases) include an individual ZIP and Git bundle for each starter. For `v1.0.0` the ZIPs are `audience-lab.zip`, `handoff-book.zip`, `recall-practice.zip` and `renewal-calendar.zip`. Use the included `SHA256SUMS` to check your download.
-- [StatePort releases](https://github.com/lennertvhoy/StatePort-Site/releases) include the unsigned Layer 9 Preview 1 downloads `StatePort-Layer9-Linux.zip` and `StatePort-Layer9-Windows.zip` and the matching `StatePort-Layer9-Source.bundle`. The app uses `http://127.0.0.1:21780` and local service ports `21790` and `21791`.
-- The signed Windows Alpha.26 installer is a separate release. Use Layer 9 Preview 1 for the four bundled starters. Start with sample data. Hardware minimums have not been established.
+- [StatePort 0.1.0-alpha.28](https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.28) ships one unified application version across all routes: `StatePort-0.1.0-alpha.28-Linux.zip`, `StatePort-0.1.0-alpha.28-Windows.zip`, `StatePort-0.1.0-alpha.28-Source.bundle`, and the signed Windows WSL2 container installer (`download/install.sh`). All four starters are bundled and work on every route. Start with sample data. Hardware minimums have not been established.
 
 Read [how to contribute](CONTRIBUTING.md) and [how to report a security problem](SECURITY.md). Use [StatePort-Site issues](https://github.com/lennertvhoy/StatePort-Site/issues) for ordinary bugs and questions.
 
-## What StatePort Layer 9 Preview 1 provides with these starters
+## What StatePort 0.1.0-alpha.28 provides with these starters
 
-When used inside StatePort Layer 9 Preview 1, the four starters support read-only checks and reviewed writes before state changes are saved, a bundled study sample, versioned goals, receipt search, exact work review and recheck, recovery, and state-only transfer to an independently approved fresh matching starter. Optional background jobs can run on the host or inside rootless Podman containers using requested CPU and memory budgets. Worker containers exit when finished.
+When used inside StatePort 0.1.0-alpha.28, the four starters support read-only checks and reviewed writes before state changes are saved, a bundled study sample, versioned goals, receipt search with pagination, exact work review and recheck, recovery, and state-only transfer to an independently approved fresh matching starter. Optional background jobs can run on the host or inside rootless Podman containers using requested CPU and memory budgets. Worker containers exit when finished.
 
 When run directly from a terminal with `scripts/task.py`, write actions update `state/data.json` in your working copy immediately without the browser review step. Always run terminal experiments inside a separate copy rather than a checkout you plan to submit back.
 
