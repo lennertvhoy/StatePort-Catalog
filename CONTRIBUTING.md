@@ -87,7 +87,7 @@ rm -rf "$BUILD_PARENT"
 
 ## Pinned releases versus open contributions
 
-Merging a pull request updates the repository source. It does not modify previously published release artifacts or the immutable signed Windows Alpha.26 installer. New starter snapshots are created deterministically by [tools/build.py](tools/build.py) using fixed author metadata, fixed timestamps (`2026-01-01T00:00:00Z`), and `0644` file modes, generating `<id>.zip`, `<id>.bundle`, `SHA256SUMS`, `catalog-bundle.json`, and `community.json`.
+Merging a pull request updates the repository source. It does not modify previously published release artifacts or immutable historical snapshots (such as Alpha.26). New starter snapshots are created deterministically by [tools/build.py](tools/build.py) using fixed author metadata, fixed timestamps (`2026-01-01T00:00:00Z`), and `0644` file modes, generating `<id>.zip`, `<id>.bundle`, `SHA256SUMS`, `catalog-bundle.json`, and `community.json`.
 
 ## Licensing for contributions
 

@@ -5,7 +5,7 @@ Run four small apps locally, inspect their source and suggest changes. The apps 
 ## Downloads
 
 - [Catalog releases](https://github.com/lennertvhoy/StatePort-Catalog/releases) include an individual ZIP and Git bundle for each starter. For `v1.0.0` the ZIPs are `audience-lab.zip`, `handoff-book.zip`, `recall-practice.zip` and `renewal-calendar.zip`. Use the included `SHA256SUMS` to check your download.
-- [StatePort 0.1.0-alpha.28](https://github.com/lennertvhoy/StatePort-Site/releases/tag/v0.1.0-alpha.28) ships one unified application version across all routes: `StatePort-0.1.0-alpha.28-Linux.zip`, `StatePort-0.1.0-alpha.28-Windows.zip`, `StatePort-0.1.0-alpha.28-Source.bundle`, and the signed Windows WSL2 container installer (`download/install.sh`). All four starters are bundled and work on every route. Start with sample data. Hardware minimums have not been established.
+- [StatePort releases](https://github.com/lennertvhoy/StatePort-Site/releases) provide the unified StatePort application across Linux x86-64, Windows 11 x64 with WSL2 Ubuntu 24.04, the source bundle, and the container/Quadlet installer route. Target unified version: `0.1.0-alpha.28` (verify exact package status, checksums, and any signatures on the [StatePort downloads page](https://lennertvhoy.github.io/StatePort-Site/download/)). All four starters are bundled with the unified release. Start with sample data. Hardware minimums have not been established.
 
 Read [how to contribute](CONTRIBUTING.md) and [how to report a security problem](SECURITY.md). Use [StatePort-Site issues](https://github.com/lennertvhoy/StatePort-Site/issues) for ordinary bugs and questions.
 

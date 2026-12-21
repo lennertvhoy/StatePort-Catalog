@@ -4,16 +4,18 @@ Use [private vulnerability reporting](https://github.com/lennertvhoy/StatePort-S
 
 ## Release boundaries
 
-Keep the two StatePort releases distinct when evaluating security properties.
+StatePort is consolidated around a single product and current version across all supported install targets (`0.1.0-alpha.28` target release). Earlier releases remain immutable historical snapshots:
 
-- **Windows Alpha.26** is an existing signed release with its published installer and remains immutable. Do not assume Alpha.26 includes features or protections from the separate Layer 9 Preview 1 release.
-- **StatePort Layer 9 Preview 1** is an additional unsigned release for native Linux x86-64 and Windows 11 x64 via Windows Subsystem for Linux 2 (WSL2) (Ubuntu 24.04 with systemd). Verify downloaded archives against the accompanying `SHA256SUMS` file from the `StatePort-Site` `layer9-preview-1` release once published.
+- **Historical Alpha.26 (2026-10-22)** is an earlier signed WSL2 container release and does not include newer features added later.
+- **Historical Layer 9 Preview 1 / 1.1 (2026-12-20)** were earlier unsigned evaluation releases. Their interface design is now the built-in UX standard of StatePort itself rather than a separate edition or parallel download.
+
+Verify downloaded StatePort archives and signatures (where provided) against the checksums published with that exact release on the [StatePort downloads page](https://lennertvhoy.github.io/StatePort-Site/download/).
 
 The catalog starters (`audience-lab.zip`, `handoff-book.zip`, `recall-practice.zip`, `renewal-calendar.zip`) and their Git bundles should likewise be verified against `SHA256SUMS` before use.
 
 ## Loopback services
 
-StatePort Layer 9 Preview 1 runs a browser interface on `http://127.0.0.1:21780` with two additional loopback service ports, `21790` and `21791`. These ports bind to loopback and are not meant to be exposed to untrusted networks.
+Native StatePort installations run a browser interface on loopback (default `http://127.0.0.1:21780` with two companion loopback service ports, `21790` and `21791`, or your chosen custom port). These ports bind to loopback and are not meant to be exposed to untrusted networks.
 
 ## Data-only validation and review boundary
 
