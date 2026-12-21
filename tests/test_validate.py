@@ -151,7 +151,7 @@ class CatalogValidationTest(unittest.TestCase):
             check=False,
         )
         self.assertEqual(proc.returncode, 0, msg=proc.stderr)
-        self.assertIn("OK: validated 4 catalog app(s)", proc.stdout)
+        self.assertIn("OK: validated 10 catalog app(s)", proc.stdout)
 
     def test_catalog_schema_file_matches_registry_constraints(self) -> None:
         schema = _read_json(REPO_ROOT / "schema" / "catalog.schema.json")
@@ -186,7 +186,7 @@ class CatalogValidationTest(unittest.TestCase):
             check=False,
         )
         self.assertEqual(proc.returncode, 0, msg=proc.stderr)
-        self.assertIn("OK: validated 5 catalog app(s)", proc.stdout)
+        self.assertIn("OK: validated 11 catalog app(s)", proc.stdout)
         self.assertFalse(marker.exists())
 
     def test_catalog_version_and_source_failures(self) -> None:

@@ -11,11 +11,59 @@
       "version": "1.0.0"
     },
     {
+      "id": "decision-log",
+      "name": "Decision log",
+      "summary": "Record technical, product, or personal decisions with context, alternatives, status, and reversal conditions.",
+      "category": "Projects",
+      "outcome": "Preserves why choices were made and links superseded decisions to their replacements without deleting history.",
+      "version": "1.0.0"
+    },
+    {
+      "id": "expense-ledger",
+      "name": "Expense ledger",
+      "summary": "Track local expenses and reimbursements with integer minor units, separate currency totals, and receipt flags.",
+      "category": "Planning",
+      "outcome": "A structured local expense ledger with separate totals per currency and category, missing-receipt warnings, and pending reimbursement tracking.",
+      "version": "1.0.0"
+    },
+    {
       "id": "handoff-book",
       "name": "Project handoff",
       "summary": "Keep the goal, the last version checked and the next step together.",
       "category": "Projects",
       "outcome": "A Markdown handoff with open decisions, explicit choices and what still needs testing.",
+      "version": "1.0.0"
+    },
+    {
+      "id": "incident-postmortem",
+      "name": "Incident postmortem",
+      "summary": "Document an outage, bug, or broken setup with severity, summary, timeline events, root cause, user impact, and prevention actions.",
+      "category": "Operations",
+      "outcome": "Produce a structured postmortem report with chronological timeline, root cause analysis, impact, and tracked prevention actions.",
+      "version": "1.0.0"
+    },
+    {
+      "id": "lesson-prep",
+      "name": "Lesson prep",
+      "summary": "Plan one lesson or workshop with an objective, timed blocks, materials, demo checks, and post-class reflection.",
+      "category": "Teaching",
+      "outcome": "Shows whether the planned blocks fit the target duration and whether required materials and demos are ready before class.",
+      "version": "1.0.0"
+    },
+    {
+      "id": "meeting-notes",
+      "name": "Meeting notes",
+      "summary": "Capture structured meeting notes with attendees, key points, explicit decisions, and dated action items.",
+      "category": "Projects",
+      "outcome": "A structured local log of meeting notes, decisions, and open action items ordered by due date.",
+      "version": "1.0.0"
+    },
+    {
+      "id": "reading-queue",
+      "name": "Reading queue",
+      "summary": "Track articles, papers, books, and videos with priority, status, source links, takeaways, and follow-up actions.",
+      "category": "Learning",
+      "outcome": "Keep a prioritized reading list with status history, key takeaways, and follow-up actions in one place.",
       "version": "1.0.0"
     },
     {

@@ -1,0 +1,217 @@
+{
+  "formatVersion": "reading-queue.actions/v1",
+  "actions": [
+    {
+      "formatVersion": "reading-queue.action/v1",
+      "id": "reading-queue.check/v1",
+      "displayName": "Check reading queue",
+      "purpose": "Count items by status and priority and list the top unfinished items without changing state.",
+      "mutationPolicy": "none",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "reading-queue.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "reading-queue.action/v1",
+      "id": "reading-queue.add-item/v1",
+      "displayName": "Add reading item",
+      "purpose": "Add an article, paper, book, or video to the queue with priority, optional source link, and notes.",
+      "mutationPolicy": "propose_only",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "title": "Title",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "mediaType": {
+            "title": "Media type",
+            "type": "string",
+            "maxLength": 16,
+            "enum": [
+              "article",
+              "paper",
+              "book",
+              "video"
+            ]
+          },
+          "priority": {
+            "title": "Priority",
+            "type": "string",
+            "maxLength": 16,
+            "enum": [
+              "high",
+              "normal",
+              "low"
+            ]
+          },
+          "sourceLink": {
+            "title": "Source link",
+            "type": "string",
+            "maxLength": 500
+          },
+          "notes": {
+            "title": "Notes",
+            "type": "string",
+            "maxLength": 600
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "reading-queue.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "reading-queue.action/v1",
+      "id": "reading-queue.update-status/v1",
+      "displayName": "Update item status",
+      "purpose": "Append a status change with optional key takeaways and follow-up action while keeping prior history.",
+      "mutationPolicy": "propose_only",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "title": "Item ID",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "status": {
+            "title": "Status",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16,
+            "enum": [
+              "queued",
+              "reading",
+              "finished",
+              "dropped"
+            ]
+          },
+          "takeaways": {
+            "title": "Key takeaways",
+            "type": "string",
+            "maxLength": 1000
+          },
+          "followUp": {
+            "title": "Follow-up action",
+            "type": "string",
+            "maxLength": 400
+          }
+        },
+        "required": [
+          "itemId",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "reading-queue.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "reading-queue.action/v1",
+      "id": "reading-queue.brief/v1",
+      "displayName": "Render Markdown reading list",
+      "purpose": "Return the current reading queue as a Markdown list inside a JSON object without writing files.",
+      "mutationPolicy": "none",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "reading-queue.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    }
+  ]
+}

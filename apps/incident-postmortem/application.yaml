@@ -1,0 +1,19 @@
+{
+  "formatVersion": "stateport.application/v1",
+  "applicationId": "incident-postmortem",
+  "version": "1.0.0",
+  "displayName": "Incident postmortem",
+  "description": "Document an outage, bug, or broken setup with severity, timeline events, root cause, user impact, and prevention actions.",
+  "actionsPath": "actions.yaml",
+  "executorCommand": "scripts/task.py",
+  "evaluatorAction": "incident-postmortem.check/v1",
+  "stateLayout": {
+    "ownership": {
+      "state/": "instance"
+    },
+    "protectedPaths": [
+      "scripts/"
+    ]
+  },
+  "validationCommand": "python3 scripts/task.py --root . --action validate --inputs '{}'"
+}

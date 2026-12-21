@@ -1,0 +1,289 @@
+{
+  "formatVersion": "lesson-prep.actions/v1",
+  "actions": [
+    {
+      "formatVersion": "lesson-prep.action/v1",
+      "id": "lesson-prep.check/v1",
+      "displayName": "Check lesson readiness",
+      "purpose": "Check whether the lesson has an objective, timed blocks that fit the target duration, ready materials, and a checked demo without changing state.",
+      "mutationPolicy": "none",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "lesson-prep.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "lesson-prep.action/v1",
+      "id": "lesson-prep.set-lesson/v1",
+      "displayName": "Set lesson details",
+      "purpose": "Set or update the lesson title, objective, target duration, required materials, materials readiness, and demo verification status.",
+      "mutationPolicy": "propose_only",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "title": "Lesson title",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "objective": {
+            "title": "Learning objective",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          },
+          "targetMinutes": {
+            "title": "Target duration (minutes)",
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 600
+          },
+          "materials": {
+            "title": "Required materials or files",
+            "type": "string",
+            "maxLength": 800
+          },
+          "materialsStatus": {
+            "title": "Materials readiness",
+            "type": "string",
+            "maxLength": 16,
+            "enum": [
+              "not_ready",
+              "ready"
+            ]
+          },
+          "demoStatus": {
+            "title": "Demo verification status",
+            "type": "string",
+            "maxLength": 16,
+            "enum": [
+              "not_checked",
+              "verified",
+              "not_needed"
+            ]
+          }
+        },
+        "required": [
+          "title",
+          "objective",
+          "targetMinutes"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "lesson-prep.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "lesson-prep.action/v1",
+      "id": "lesson-prep.add-block/v1",
+      "displayName": "Add timed block",
+      "purpose": "Add an ordered timed block to the lesson plan with minutes, activity description, and optional trainer notes.",
+      "mutationPolicy": "propose_only",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "title": "Block title",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "minutes": {
+            "title": "Duration (minutes)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 300
+          },
+          "activity": {
+            "title": "Activity description",
+            "type": "string",
+            "maxLength": 600
+          },
+          "notes": {
+            "title": "Trainer notes",
+            "type": "string",
+            "maxLength": 400
+          },
+          "order": {
+            "title": "Block order",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "title",
+          "minutes"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "lesson-prep.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "lesson-prep.action/v1",
+      "id": "lesson-prep.record-reflection/v1",
+      "displayName": "Record post-class reflection",
+      "purpose": "Append a post-class reflection with what worked, what to change next time, and actual duration.",
+      "mutationPolicy": "propose_only",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "title": "Reflection summary",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 800
+          },
+          "whatWorked": {
+            "title": "What worked",
+            "type": "string",
+            "maxLength": 600
+          },
+          "whatToChange": {
+            "title": "What to change next time",
+            "type": "string",
+            "maxLength": 600
+          },
+          "actualMinutes": {
+            "title": "Actual duration (minutes)",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 600
+          },
+          "recordedOn": {
+            "title": "Date recorded",
+            "type": "string",
+            "maxLength": 32
+          }
+        },
+        "required": [
+          "summary"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "lesson-prep.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "lesson-prep.action/v1",
+      "id": "lesson-prep.brief/v1",
+      "displayName": "Render Markdown lesson sheet",
+      "purpose": "Return the lesson plan, timing summary, materials, and reflections as Markdown inside a JSON object without writing files.",
+      "mutationPolicy": "none",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "lesson-prep.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    }
+  ]
+}

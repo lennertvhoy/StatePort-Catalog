@@ -1,0 +1,219 @@
+{
+  "formatVersion": "expense-ledger.actions/v1",
+  "actions": [
+    {
+      "formatVersion": "expense-ledger.action/v1",
+      "id": "expense-ledger.check/v1",
+      "displayName": "Check ledger",
+      "purpose": "Read grouped totals per currency and category, missing receipts, and pending reimbursements without changing state.",
+      "mutationPolicy": "none",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "expense-ledger.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "expense-ledger.action/v1",
+      "id": "expense-ledger.add-expense/v1",
+      "displayName": "Add expense",
+      "purpose": "Append an expense recorded in integer minor units with currency, category, reimbursement status, and receipt flag.",
+      "mutationPolicy": "propose_only",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "title": "Expense date (YYYY-MM-DD)",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "description": {
+            "title": "Description",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "category": {
+            "title": "Category",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "amountMinor": {
+            "title": "Amount in minor units",
+            "description": "Positive integer in minor units, such as 1250 for 12.50 EUR.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000000
+          },
+          "currency": {
+            "title": "Currency code",
+            "description": "Three-letter ISO currency code such as EUR, USD, or GBP.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3
+          },
+          "reimbursementStatus": {
+            "title": "Reimbursement status",
+            "type": "string",
+            "maxLength": 16,
+            "enum": [
+              "personal",
+              "pending",
+              "reimbursed"
+            ]
+          },
+          "receiptAttached": {
+            "title": "Receipt attached",
+            "type": "boolean"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "date",
+          "description",
+          "category",
+          "amountMinor",
+          "currency",
+          "reimbursementStatus",
+          "receiptAttached"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "expense-ledger.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "expense-ledger.action/v1",
+      "id": "expense-ledger.mark-reimbursed/v1",
+      "displayName": "Mark reimbursed",
+      "purpose": "Mark a pending expense entry as reimbursed and optionally append a note.",
+      "mutationPolicy": "propose_only",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "expenseId": {
+            "title": "Expense ID",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "note": {
+            "title": "Reimbursement note",
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "expenseId"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "expense-ledger.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "expense-ledger.action/v1",
+      "id": "expense-ledger.brief/v1",
+      "displayName": "Render Markdown summary",
+      "purpose": "Return the current expense ledger summary as Markdown inside a JSON object without writing files.",
+      "mutationPolicy": "none",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "expense-ledger.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    }
+  ]
+}

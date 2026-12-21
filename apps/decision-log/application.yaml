@@ -1,0 +1,19 @@
+{
+  "formatVersion": "stateport.application/v1",
+  "applicationId": "decision-log",
+  "version": "1.0.0",
+  "displayName": "Decision log",
+  "description": "Record technical, product, or personal decisions with context, alternatives, status, and reversal conditions.",
+  "actionsPath": "actions.yaml",
+  "executorCommand": "scripts/task.py",
+  "evaluatorAction": "decision-log.check/v1",
+  "stateLayout": {
+    "ownership": {
+      "state/": "instance"
+    },
+    "protectedPaths": [
+      "scripts/"
+    ]
+  },
+  "validationCommand": "python3 scripts/task.py --root . --action validate --inputs '{}'"
+}

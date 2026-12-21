@@ -1,0 +1,317 @@
+{
+  "formatVersion": "incident-postmortem.actions/v1",
+  "actions": [
+    {
+      "formatVersion": "incident-postmortem.action/v1",
+      "id": "incident-postmortem.check/v1",
+      "displayName": "Check postmortem",
+      "purpose": "Review completeness by flagging a missing root cause or open prevention actions without changing state.",
+      "mutationPolicy": "none",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "incident-postmortem.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "incident-postmortem.action/v1",
+      "id": "incident-postmortem.set-summary/v1",
+      "displayName": "Set incident summary",
+      "purpose": "Record or update the incident title, severity, summary, root cause, and user impact.",
+      "mutationPolicy": "propose_only",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "title": "Incident title",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "severity": {
+            "title": "Severity",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16,
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          },
+          "summary": {
+            "title": "Summary",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "rootCause": {
+            "title": "Root cause",
+            "type": "string",
+            "maxLength": 1000
+          },
+          "impact": {
+            "title": "Customer or user impact",
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "title",
+          "severity",
+          "summary"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "incident-postmortem.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "incident-postmortem.action/v1",
+      "id": "incident-postmortem.add-event/v1",
+      "displayName": "Add timeline event",
+      "purpose": "Append a timestamped event to the incident timeline.",
+      "mutationPolicy": "propose_only",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "title": "Timestamp",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "description": {
+            "title": "Event description",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          },
+          "actor": {
+            "title": "Actor or system",
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "timestamp",
+          "description"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "incident-postmortem.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "incident-postmortem.action/v1",
+      "id": "incident-postmortem.add-action/v1",
+      "displayName": "Add prevention action",
+      "purpose": "Append an open concrete prevention action keyed by actionKey.",
+      "mutationPolicy": "propose_only",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "actionKey": {
+            "title": "Action key",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "description": {
+            "title": "Action description",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "owner": {
+            "title": "Owner",
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "actionKey",
+          "description"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "incident-postmortem.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "incident-postmortem.action/v1",
+      "id": "incident-postmortem.close-action/v1",
+      "displayName": "Close prevention action",
+      "purpose": "Mark a prevention action done with a resolution while keeping the original open entry in history.",
+      "mutationPolicy": "propose_only",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "actionKey": {
+            "title": "Action key",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "resolution": {
+            "title": "Resolution summary",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          },
+          "closedBy": {
+            "title": "Closed by",
+            "type": "string",
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "actionKey",
+          "resolution"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "incident-postmortem.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "incident-postmortem.action/v1",
+      "id": "incident-postmortem.brief/v1",
+      "displayName": "Render Markdown postmortem",
+      "purpose": "Return the full incident postmortem report as Markdown inside a JSON object without writing files.",
+      "mutationPolicy": "none",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "incident-postmortem.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    }
+  ]
+}

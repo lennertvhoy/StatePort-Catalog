@@ -1,32 +1,38 @@
 # StatePort Catalog
 
-Run four small apps locally, inspect their source and suggest changes. The apps work without an account or a model. Use Python 3.11 or newer and Git on Linux for the terminal examples. To use the browser interface, get [StatePort 0.1.0-alpha.29](https://lennertvhoy.github.io/StatePort-Site/download/) for Linux x86-64 or Windows 11 x64 with Windows Subsystem for Linux 2 (WSL2) and Ubuntu 24.04.
+Run ten small apps locally, inspect their source and suggest changes. The apps work without an account or a model. Use Python 3.11 or newer and Git on Linux for the terminal examples. To use the browser interface, get [StatePort 0.1.0-alpha.32](https://lennertvhoy.github.io/StatePort-Site/download/) for Linux x86-64 or Windows 11 x64 with Windows Subsystem for Linux 2 (WSL2) and Ubuntu 24.04.
 
 ## Downloads
 
-- [Catalog releases](https://github.com/lennertvhoy/StatePort-Catalog/releases) include an individual ZIP and Git bundle for each starter. For `v1.0.0` the ZIPs are `audience-lab.zip`, `handoff-book.zip`, `recall-practice.zip` and `renewal-calendar.zip`. Use the included `SHA256SUMS` to check your download.
-- [StatePort releases](https://github.com/lennertvhoy/StatePort-Site/releases) provide the unified StatePort application across Linux x86-64, Windows 11 x64 with WSL2 Ubuntu 24.04, the source bundle, and the container/Quadlet installer route. Current published unsigned prerelease: `0.1.0-alpha.29` (prebuilt web assets embedded; zero Node.js/npm required) (verify exact package status, checksums, and any signatures on the [StatePort downloads page](https://lennertvhoy.github.io/StatePort-Site/download/)). All four starters are bundled with the unified release. Start with sample data. Hardware minimums have not been established.
+- [Catalog releases](https://github.com/lennertvhoy/StatePort-Catalog/releases) include an individual ZIP and Git bundle for each starter in `v1.0.0` (`audience-lab.zip`, `handoff-book.zip`, `recall-practice.zip`, `renewal-calendar.zip`). Use the included `SHA256SUMS` to check your download. The six newer starters (`decision-log`, `expense-ledger`, `incident-postmortem`, `lesson-prep`, `meeting-notes`, `reading-queue`) live on `main`.
+- [StatePort releases](https://github.com/lennertvhoy/StatePort-Site/releases) provide the unified StatePort application across Linux x86-64, Windows 11 x64 with WSL2 Ubuntu 24.04, the source bundle, and the container/Quadlet installer route. Current published unsigned prerelease: `0.1.0-alpha.32` (prebuilt web assets embedded; zero Node.js/npm required; verify exact package status and checksums on the [StatePort downloads page](https://lennertvhoy.github.io/StatePort-Site/download/)). Start with sample data. Hardware minimums have not been established.
 
 Read [how to contribute](CONTRIBUTING.md) and [how to report a security problem](SECURITY.md). Use [StatePort-Site issues](https://github.com/lennertvhoy/StatePort-Site/issues) for ordinary bugs and questions.
 
-## What StatePort 0.1.0-alpha.29 provides with these starters
+## What StatePort 0.1.0-alpha.32 provides with these starters
 
-When used inside StatePort 0.1.0-alpha.29, the four starters support read-only checks and reviewed writes before state changes are saved, a bundled study sample, versioned goals, receipt search with pagination, exact work review and recheck, recovery, and state-only transfer to an independently approved fresh matching starter. Optional background jobs can run on the host or inside rootless Podman containers using requested CPU and memory budgets. Worker containers exit when finished.
+When used inside StatePort 0.1.0-alpha.32, these starters support read-only checks and reviewed writes before state changes are saved, versioned goals, receipt search with pagination, exact work review and recheck, recovery, and state-only transfer to an independently approved fresh matching starter. Optional background jobs can run on the host or inside rootless Podman containers using requested CPU and memory budgets. Worker containers exit when finished.
 
 When run directly from a terminal with `scripts/task.py`, write actions update `state/data.json` in your working copy immediately without the browser review step. Always run terminal experiments inside a separate copy rather than a checkout you plan to submit back.
 
 ## Included starter apps
 
-All four apps are registered in [catalog.json](catalog.json) at version `1.0.0`, declare `networkPolicy` as `disabled`, restrict `mutationPolicy` to `none` or `propose_only`, and exclude `credentials` in `contextPolicy`. Shipped `state/data.json` files stay empty.
+All ten apps are registered in [catalog.json](catalog.json) at version `1.0.0`, declare `networkPolicy` as `disabled`, restrict `mutationPolicy` to `none` or `propose_only`, and exclude `credentials` in `contextPolicy`. Shipped `state/data.json` files stay empty.
 
 | Starter ID | Name | Category | Actions | What it produces |
 | :--- | :--- | :--- | :--- | :--- |
 | `audience-lab` | Audience lab | Data | `check`, `query`, `save-segment` | Queries an in-memory SQLite database built from 24 fictional customers, orders, refunds, consent changes, and events in `data/demo.json`. Saves segment snapshots with exclusion reasons and history of added or removed IDs. |
+| `decision-log` | Decision log | Projects | `check`, `add-decision`, `supersede-decision`, `brief` | Records choices with context, alternatives, status, and reversal conditions while linking superseded decisions to replacements without deleting history. |
+| `expense-ledger` | Expense ledger | Planning | `check`, `add-expense`, `mark-reimbursed`, `brief` | Tracks expenses using integer minor units (no floats), separate totals per currency and category, missing-receipt warnings, and reimbursement state. |
 | `handoff-book` | Project handoff | Projects | `check`, `save-progress`, `open-decision`, `record-decision`, `brief` | Records self-reported project status, the last checked revision, pending decisions, recorded human choices with reasons, and a Markdown brief returned inside JSON. |
+| `incident-postmortem` | Incident postmortem | Operations | `check`, `set-summary`, `add-event`, `add-action`, `close-action`, `brief` | Documents outages or broken setups with severity, chronological timeline events, root cause, impact, and tracked prevention actions. |
+| `lesson-prep` | Lesson prep | Teaching | `check`, `set-lesson`, `add-block`, `record-reflection`, `brief` | Plans one lesson or workshop with objective, timed blocks checked against target duration, materials, demo readiness, and post-class reflection. |
+| `meeting-notes` | Meeting notes | Projects | `check`, `record-meeting`, `complete-action`, `brief` | Captures meeting notes with attendees, key points, explicit decisions, and dated action items ordered by due date. |
+| `reading-queue` | Reading queue | Learning | `check`, `add-item`, `update-status`, `brief` | Tracks articles, papers, books, and videos with priority, status history, source links, takeaways, and follow-up actions. |
 | `recall-practice` | Recall practice | Learning | `check`, `add-card`, `reveal`, `grade` | Manages question-and-answer study cards, shows the next due question without revealing its answer, and schedules the next interval from explicit self-ratings (`again`, `hard`, `good`, `easy`). |
 | `renewal-calendar` | Renewal calendar | Planning | `check`, `add-renewal`, `advance`, `cancel` | Tracks subscriptions, cancellation notice deadlines, cycle advances that keep month-end and leap-day anchors where possible, inactive canceled entries, and annual totals grouped by currency. |
 
-Each starter also supports the read-only `validate` action via `scripts/task.py`. No starter connects to a bank, email provider, messaging service, or external database. See each app's guide in [apps/audience-lab/README.md](apps/audience-lab/README.md), [apps/handoff-book/README.md](apps/handoff-book/README.md), [apps/recall-practice/README.md](apps/recall-practice/README.md), and [apps/renewal-calendar/README.md](apps/renewal-calendar/README.md).
+Each starter also supports the read-only `validate` action via `scripts/task.py`. No starter connects to a bank, email provider, messaging service, or external database. See each app's `README.md` under `apps/<starter-id>/README.md`.
 
 ## Prerequisites
 

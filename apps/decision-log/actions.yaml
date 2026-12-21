@@ -1,0 +1,263 @@
+{
+  "formatVersion": "decision-log.actions/v1",
+  "actions": [
+    {
+      "formatVersion": "decision-log.action/v1",
+      "id": "decision-log.check/v1",
+      "displayName": "Check decision log",
+      "purpose": "Read decision counts by status and list active, proposed, superseded, and reverted decisions without changing state.",
+      "mutationPolicy": "none",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "decision-log.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "decision-log.action/v1",
+      "id": "decision-log.add-decision/v1",
+      "displayName": "Add decision",
+      "purpose": "Append a technical, product, or personal decision with context, alternatives considered, chosen option, status, and reversal conditions.",
+      "mutationPolicy": "propose_only",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "title": "Decision title",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "context": {
+            "title": "Context",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 800
+          },
+          "alternatives": {
+            "title": "Alternatives considered",
+            "type": "string",
+            "maxLength": 800
+          },
+          "chosenOption": {
+            "title": "Chosen option",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "status": {
+            "title": "Status",
+            "type": "string",
+            "maxLength": 16,
+            "enum": [
+              "proposed",
+              "accepted",
+              "superseded",
+              "reverted"
+            ]
+          },
+          "reversalConditions": {
+            "title": "Reversal conditions",
+            "type": "string",
+            "maxLength": 600
+          },
+          "decidedBy": {
+            "title": "Decided by",
+            "type": "string",
+            "maxLength": 80
+          },
+          "decidedOn": {
+            "title": "Decision date",
+            "type": "string",
+            "maxLength": 32
+          }
+        },
+        "required": [
+          "title",
+          "context",
+          "chosenOption"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "decision-log.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "decision-log.action/v1",
+      "id": "decision-log.supersede-decision/v1",
+      "displayName": "Supersede decision",
+      "purpose": "Link an existing decision ID to a new replacement decision while marking the old entry as superseded and preserving full history.",
+      "mutationPolicy": "propose_only",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "oldDecisionId": {
+            "title": "Decision ID to supersede",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "title": {
+            "title": "New decision title",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "context": {
+            "title": "Context",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 800
+          },
+          "alternatives": {
+            "title": "Alternatives considered",
+            "type": "string",
+            "maxLength": 800
+          },
+          "chosenOption": {
+            "title": "Chosen option",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "status": {
+            "title": "New decision status",
+            "type": "string",
+            "maxLength": 16,
+            "enum": [
+              "proposed",
+              "accepted"
+            ]
+          },
+          "reversalConditions": {
+            "title": "Reversal conditions",
+            "type": "string",
+            "maxLength": 600
+          },
+          "reason": {
+            "title": "Reason for superseding",
+            "type": "string",
+            "maxLength": 600
+          },
+          "decidedBy": {
+            "title": "Decided by",
+            "type": "string",
+            "maxLength": 80
+          },
+          "decidedOn": {
+            "title": "Decision date",
+            "type": "string",
+            "maxLength": 32
+          }
+        },
+        "required": [
+          "oldDecisionId",
+          "title",
+          "context",
+          "chosenOption"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "decision-log.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "decision-log.action/v1",
+      "id": "decision-log.brief/v1",
+      "displayName": "Render Markdown log",
+      "purpose": "Return the decision log as formatted Markdown inside a JSON object without writing files.",
+      "mutationPolicy": "none",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "decision-log.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    }
+  ]
+}

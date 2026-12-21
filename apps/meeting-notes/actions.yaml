@@ -1,0 +1,194 @@
+{
+  "formatVersion": "meeting-notes.actions/v1",
+  "actions": [
+    {
+      "formatVersion": "meeting-notes.action/v1",
+      "id": "meeting-notes.check/v1",
+      "displayName": "Check open actions",
+      "purpose": "List open action items ordered by due date along with meeting and decision counts without changing state.",
+      "mutationPolicy": "none",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "meeting-notes.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "meeting-notes.action/v1",
+      "id": "meeting-notes.record-meeting/v1",
+      "displayName": "Record meeting",
+      "purpose": "Append structured meeting notes with date, topic, attendees, key notes, explicit decisions, and dated action items.",
+      "mutationPolicy": "propose_only",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "title": "Meeting date (YYYY-MM-DD)",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "topic": {
+            "title": "Meeting topic",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "attendees": {
+            "title": "Attendees (names or roles)",
+            "description": "Comma or newline separated names or roles only.",
+            "type": "string",
+            "maxLength": 500
+          },
+          "keyNotes": {
+            "title": "Key notes",
+            "description": "One note per line.",
+            "type": "string",
+            "maxLength": 2000
+          },
+          "decisions": {
+            "title": "Decisions",
+            "description": "One explicit decision per line.",
+            "type": "string",
+            "maxLength": 2000
+          },
+          "actionItems": {
+            "title": "Action items",
+            "description": "One per line using 'task | owner | YYYY-MM-DD' (owner and due date optional).",
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "date",
+          "topic"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "meeting-notes.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "meeting-notes.action/v1",
+      "id": "meeting-notes.complete-action/v1",
+      "displayName": "Complete action item",
+      "purpose": "Mark an existing open action item as done.",
+      "mutationPolicy": "propose_only",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "actionId": {
+            "title": "Action item ID",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          }
+        },
+        "required": [
+          "actionId"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "meeting-notes.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    },
+    {
+      "formatVersion": "meeting-notes.action/v1",
+      "id": "meeting-notes.brief/v1",
+      "displayName": "Render Markdown recap",
+      "purpose": "Return the current meeting recap and open action items as Markdown inside a JSON object without writing files.",
+      "mutationPolicy": "none",
+      "networkPolicy": "disabled",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "contextPolicy": {
+        "id": "meeting-notes.context/v1",
+        "includeCategories": [],
+        "excludeCategories": [
+          "credentials"
+        ]
+      },
+      "requiredCapabilities": [
+        "structuredEvents",
+        "nonInteractiveExecution"
+      ],
+      "timeoutSeconds": 20,
+      "budgetDefaults": {
+        "token": 100,
+        "costMinor": 0,
+        "timeSeconds": 20,
+        "steps": 1
+      }
+    }
+  ]
+}

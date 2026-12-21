@@ -1,0 +1,12 @@
+{
+  "formatVersion": "incident-postmortem.state/v1",
+  "summary": {
+    "title": "",
+    "severity": "",
+    "summary": "",
+    "rootCause": "",
+    "impact": ""
+  },
+  "events": [],
+  "actions": []
+}
