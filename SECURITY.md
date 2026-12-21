@@ -4,7 +4,7 @@ Use [private vulnerability reporting](https://github.com/lennertvhoy/StatePort-S
 
 ## Release boundaries
 
-StatePort is consolidated around a single product and current version across all supported install targets (`0.1.0-alpha.28` target release). Earlier releases remain immutable historical snapshots:
+StatePort is consolidated around a single product and current version across all supported install targets (`0.1.0-alpha.29` published unsigned prerelease). Earlier releases remain immutable historical snapshots:
 
 - **Historical Alpha.26 (2026-10-22)** is an earlier signed WSL2 container release and does not include newer features added later.
 - **Historical Layer 9 Preview 1 / 1.1 (2026-12-20)** were earlier unsigned evaluation releases. Their interface design is now the built-in UX standard of StatePort itself rather than a separate edition or parallel download.
